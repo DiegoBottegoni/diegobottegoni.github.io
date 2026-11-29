@@ -1,0 +1,3 @@
+# Netlify Blobs, used by the thanks function, needs Node 22.
+[build.environment]
+  NODE_VERSION = "22"

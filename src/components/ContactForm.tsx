@@ -2,10 +2,35 @@ import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useTranslation } from "react-i18next";
 
+const configuredThanksUrl = import.meta.env.VITE_THANKS_URL?.trim() ?? "";
+
+function thanksEndpoint() {
+    if (configuredThanksUrl) return configuredThanksUrl;
+    if (window.location.hostname.endsWith(".netlify.app")) return "/api/thanks";
+    return "";
+}
+
+function sendThanks(input: { name: string; email: string; lang: string }) {
+    const url = thanksEndpoint();
+    if (!url) return;
+
+    const lang = input.lang.toLowerCase().startsWith("es") ? "es" : "en";
+    void fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        keepalive: true,
+        body: JSON.stringify({
+            name: input.name,
+            email: input.email,
+            lang,
+        }),
+    }).catch(() => undefined);
+}
+
 const ContactForm = () => {
     const [loading, setLoading] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -38,6 +63,14 @@ const ContactForm = () => {
             const data = await res.json().catch(() => null) as { success?: string; message?: string } | null;
 
             if (res.ok && data?.success === 'true') {
+                const filledHoney = typeof honey === 'string' && honey.length > 0;
+                if (!filledHoney) {
+                    sendThanks({
+                        name: payload.name,
+                        email: payload.email,
+                        lang: i18n.resolvedLanguage || i18n.language,
+                    });
+                }
                 toast.success('Thanks for your message!');
                 form.reset();
             } else {
