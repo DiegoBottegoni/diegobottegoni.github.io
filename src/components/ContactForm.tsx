@@ -2,38 +2,13 @@ import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useTranslation } from "react-i18next";
 
-const configuredThanksUrl = import.meta.env.VITE_THANKS_URL?.trim() ?? "";
-
-function thanksEndpoint() {
-    if (configuredThanksUrl) return configuredThanksUrl;
-    if (window.location.hostname.endsWith(".netlify.app")) return "/api/thanks";
-    return "";
-}
-
-function sendThanks(input: { name: string; email: string; lang: string }) {
-    const url = thanksEndpoint();
-    if (!url) return;
-
-    const lang = input.lang.toLowerCase().startsWith("es") ? "es" : "en";
-    void fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        keepalive: true,
-        body: JSON.stringify({
-            name: input.name,
-            email: input.email,
-            lang,
-        }),
-    }).catch(() => undefined);
-}
-
 const SLOW_SUBMIT_MS = 2500;
 
 const ContactForm = () => {
     const [loading, setLoading] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
     const sendingRef = useRef(false);
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -43,27 +18,16 @@ const ContactForm = () => {
 
         const form = e.currentTarget;
         const formData = new FormData(form);
-        const name = String(formData.get('name') ?? '');
-        const email = String(formData.get('email') ?? '');
-        const honey = formData.get('_honey');
         const payload: Record<string, string> = {
-            name,
-            email,
+            name: String(formData.get('name') ?? ''),
+            email: String(formData.get('email') ?? ''),
             message: String(formData.get('message') ?? ''),
             _captcha: 'false',
         };
+        const honey = formData.get('_honey');
         if (typeof honey === 'string' && honey.length > 0) {
             payload._honey = honey;
         }
-
-        const lang = i18n.resolvedLanguage || i18n.language;
-        const filledHoney = typeof honey === 'string' && honey.length > 0;
-        let thanked = false;
-        const thank = () => {
-            if (thanked || filledHoney) return;
-            thanked = true;
-            sendThanks({ name, email, lang });
-        };
 
         let released = false;
         const release = () => {
@@ -73,10 +37,7 @@ const ContactForm = () => {
             setLoading(false);
             toast.success('Thanks for your message!');
         };
-        const slowTimer = window.setTimeout(() => {
-            thank();
-            release();
-        }, SLOW_SUBMIT_MS);
+        const slowTimer = window.setTimeout(release, SLOW_SUBMIT_MS);
 
         try {
             const res = await fetch('https://formsubmit.co/ajax/dev.diegobottegoni@gmail.com', {
@@ -93,7 +54,6 @@ const ContactForm = () => {
             window.clearTimeout(slowTimer);
 
             if (res.ok && data?.success === 'true') {
-                thank();
                 release();
                 return;
             }
