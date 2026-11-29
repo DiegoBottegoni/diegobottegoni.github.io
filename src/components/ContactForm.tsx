@@ -27,28 +27,56 @@ function sendThanks(input: { name: string; email: string; lang: string }) {
     }).catch(() => undefined);
 }
 
+const SLOW_SUBMIT_MS = 2500;
+
 const ContactForm = () => {
     const [loading, setLoading] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
+    const sendingRef = useRef(false);
     const { t, i18n } = useTranslation();
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (sendingRef.current) return;
+        sendingRef.current = true;
         setLoading(true);
 
         const form = e.currentTarget;
         const formData = new FormData(form);
-
+        const name = String(formData.get('name') ?? '');
+        const email = String(formData.get('email') ?? '');
+        const honey = formData.get('_honey');
         const payload: Record<string, string> = {
-            name: String(formData.get('name') ?? ''),
-            email: String(formData.get('email') ?? ''),
+            name,
+            email,
             message: String(formData.get('message') ?? ''),
             _captcha: 'false',
         };
-        const honey = formData.get('_honey');
         if (typeof honey === 'string' && honey.length > 0) {
             payload._honey = honey;
         }
+
+        const lang = i18n.resolvedLanguage || i18n.language;
+        const filledHoney = typeof honey === 'string' && honey.length > 0;
+        let thanked = false;
+        const thank = () => {
+            if (thanked || filledHoney) return;
+            thanked = true;
+            sendThanks({ name, email, lang });
+        };
+
+        let released = false;
+        const release = () => {
+            if (released) return;
+            released = true;
+            form.reset();
+            setLoading(false);
+            toast.success('Thanks for your message!');
+        };
+        const slowTimer = window.setTimeout(() => {
+            thank();
+            release();
+        }, SLOW_SUBMIT_MS);
 
         try {
             const res = await fetch('https://formsubmit.co/ajax/dev.diegobottegoni@gmail.com', {
@@ -57,28 +85,28 @@ const ContactForm = () => {
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                 },
+                keepalive: true,
                 body: JSON.stringify(payload),
             });
 
             const data = await res.json().catch(() => null) as { success?: string; message?: string } | null;
+            window.clearTimeout(slowTimer);
 
             if (res.ok && data?.success === 'true') {
-                const filledHoney = typeof honey === 'string' && honey.length > 0;
-                if (!filledHoney) {
-                    sendThanks({
-                        name: payload.name,
-                        email: payload.email,
-                        lang: i18n.resolvedLanguage || i18n.language,
-                    });
-                }
-                toast.success('Thanks for your message!');
-                form.reset();
-            } else {
-                toast.error(data?.message || 'Oops! Something went wrong. Try again later.');
+                thank();
+                release();
+                return;
             }
+
+            toast.error(data?.message || 'Oops! Something went wrong. Try again later.');
         } catch {
-            toast.error('Network error. Please try again later.');
+            window.clearTimeout(slowTimer);
+            if (!released) {
+                toast.error('Network error. Please try again later.');
+            }
         } finally {
+            window.clearTimeout(slowTimer);
+            sendingRef.current = false;
             setLoading(false);
         }
     };
