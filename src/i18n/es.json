@@ -7,7 +7,7 @@
   },
   "hero": {
     "profession": "Desarrollador Full Stack",
-    "location": "React · Next · TypeScript · Node.js · APIs"
+    "location": "React · TypeScript · Next.js · Node.js · Express"
   },
   "titles": {
     "skills": "HABILIDADES TÉCNICAS",
@@ -20,15 +20,14 @@
     "paragraph3": "Cuento con experiencia en React, Next.js, TypeScript y Node.js, desarrollando tanto funcionalidades para usuarios como herramientas de gestión interna. Me interesa construir soluciones prácticas, bien estructuradas y preparadas para evolucionar, trabajando en colaboración con equipos de producto y desarrollo.",
     "subtitle": "Lo que te puedo ofrecer",
     "subtitleItems": [
-      "Arquitectura Full Stack",
-      "Desarrollo basado en componentes",
-      "Integración con APIs",
-      "Código Limpio y Escalable",
-      "Implementación de interfaces",
+      "Desarrollo Full Stack",
+      "APIs REST e integración de servicios",
+      "Autenticación y gestión de sesiones",
+      "Integración de WebSockets",
+      "Modelado de datos",
+      "Interfaces con React y TypeScript",
       "Diseño responsive",
-      "React y TypeScript",
-      "Node.js y APIs REST",
-      "Prácticas de Desarrollo Modernas"
+      "Código organizado y mantenible"
     ]
   },
   "projects": {
@@ -51,8 +50,8 @@
   },
   "contact": {
     "title": "Trabajemos juntos",
-    "text": "Ya sea que tengas un proyecto en mente o simplemente quieras conectar, escribime!.",
-    "button": "Contactame ahora"
+    "text": "Si tenés un proyecto en mente o simplemente querés conectar, escribime.",
+    "button": "Contactame"
   },
   "footer": {
     "text": "Todos los derechos reservados."

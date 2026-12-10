@@ -7,7 +7,7 @@
   },
   "hero": {
     "profession": "Full Stack Software Developer",
-    "location": "React · Next · TypeScript · Node.js · APIs"
+    "location": "React · TypeScript · Next.js · Node.js · Express"
   },
   "titles": {
     "skills": "TECH SKILLS",
@@ -20,15 +20,14 @@
     "paragraph3": "I have experience with React, Next.js, TypeScript, and Node.js, developing both user-facing features and internal management tools. I aim to build practical, well-structured solutions that are ready to evolve, while collaborating with product and engineering teams.",
     "subtitle": "What I offer",
     "subtitleItems": [
-      "Full Stack Architecture",
-      "Component-Based Development",
-      "API Integration",
-      "Clean & Scalable Code",
-      "UI/UX Implementation",
-      "Responsive Interfaces",
-      "React & TypeScript",
-      "Node.js & REST APIs",
-      "Modern Development Practices"
+      "Full Stack Development",
+      "REST APIs & Service Integration",
+      "Authentication & Session Management",
+      "WebSockets Integration",
+      "Data Modeling",
+      "React & TypeScript Interfaces",
+      "Responsive Design",
+      "Well-Structured & Maintainable Code"
     ]
   },
   "projects": {
@@ -52,7 +51,7 @@
   "contact": {
     "title": "Let’s work together",
     "text": "Whether you have a project in mind or just want to connect, I’d love to hear from you.",
-    "button": "Contact now"
+    "button": "Get in touch"
   },
   "footer": {
     "text": "All rights reserved."
