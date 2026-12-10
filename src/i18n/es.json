@@ -2,7 +2,7 @@
   "navbar": {
     "home": "Inicio",
     "about": "Sobre mí",
-    "works": "Trabajos",
+    "works": "Proyectos",
     "contact": "Contacto"
   },
   "hero": {
@@ -36,12 +36,12 @@
       "text": "Aplicación e-commerce responsive desarrollada con React, que incluye catálogo de productos, carrito de compras y autenticación de usuarios. Integra una API de terceros para obtener y mostrar los datos de forma dinámica."
     },
     "colorGenerator": {
-      "title": "Generador de Colores",
+      "title": "Generador de colores",
       "text": "Aplicación generadora de colores desarrollada con React, que permite crear y guardar paletas de colores. Cuenta con una interfaz simple e intuitiva e integra una API de terceros."
     },
     "userSphere": {
       "title": "UserSphere",
-      "text": "API REST desarrollada con Node.js, Express y TypeScript para una plataforma de publicación de animales en adopción, tránsito o perdidos. Incluye autenticación, gestión de publicaciones y mensajería en tiempo real."
+      "text": "API REST desarrollada con Node.js, Express y TypeScript para una plataforma que permite publicar animales en adopción o tránsito y reportar animales perdidos. Incluye autenticación, gestión de publicaciones y mensajería en tiempo real."
     },
     "button": {
       "text1": "Abrir proyecto",
@@ -62,7 +62,7 @@
       "name": "Nombre",
       "email": "Email",
       "message": "Mensaje",
-      "submit": "Enviar Mensaje",
+      "submit": "Enviar mensaje",
       "sending": "Enviando..."
     }
   }
