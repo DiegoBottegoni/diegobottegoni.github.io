@@ -40,9 +40,9 @@
       "title": "Color Generator",
       "text": "A color generator application built with React that allows users to create and save color palettes. It features a simple and user-friendly interface and integrates with a third-party API."
     },
-    "moreProjects": {
-      "title": "More Projects",
-      "text": "A collection of React projects showcasing different features, functionalities, and implementation approaches."
+    "userSphere": {
+      "title": "UserSphere",
+      "text": "A REST API built with Node.js, Express, and TypeScript for a platform to publish animals for adoption, foster care, or as lost. It includes authentication, post management, and real-time messaging."
     },
     "button": {
       "text1": "Open project",

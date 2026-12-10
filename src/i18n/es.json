@@ -40,9 +40,9 @@
       "title": "Generador de Colores",
       "text": "Aplicación generadora de colores desarrollada con React, que permite crear y guardar paletas de colores. Cuenta con una interfaz simple e intuitiva e integra una API de terceros."
     },
-    "moreProjects": {
-      "title": "Más Proyectos",
-      "text": "Una colección de proyectos desarrollados con React que muestran distintas funcionalidades y enfoques de implementación."
+    "userSphere": {
+      "title": "UserSphere",
+      "text": "API REST desarrollada con Node.js, Express y TypeScript para una plataforma de publicación de animales en adopción, tránsito o perdidos. Incluye autenticación, gestión de publicaciones y mensajería en tiempo real."
     },
     "button": {
       "text1": "Abrir proyecto",
