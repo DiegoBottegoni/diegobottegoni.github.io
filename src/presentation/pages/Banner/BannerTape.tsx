@@ -26,7 +26,7 @@ export default function BannerTape({
       {[...Array(2)].map((_, i) => (
         <div
           key={i}
-          className="flex shrink-0 animate-scroll-banner items-center min-w-full justify-around gap-12 py-6"
+          className="flex shrink-0 animate-scroll-banner items-center min-w-full py-6"
           style={{
             animationDirection: reverse ? "reverse" : "normal",
           }}
